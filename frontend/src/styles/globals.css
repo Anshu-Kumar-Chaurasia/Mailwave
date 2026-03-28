@@ -1,0 +1,127 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    @apply border-white/10;
+  }
+  
+  html {
+    color-scheme: dark;
+  }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: rgba(255,255,255,0.12);
+    border-radius: 3px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(255,255,255,0.2);
+  }
+
+  ::selection {
+    background: rgba(100, 113, 250, 0.4);
+  }
+}
+
+@layer components {
+  .glass {
+    background: rgba(255,255,255,0.04);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255,255,255,0.08);
+  }
+
+  .glass-hover {
+    @apply glass transition-all duration-150;
+  }
+  .glass-hover:hover {
+    background: rgba(255,255,255,0.07);
+    border-color: rgba(255,255,255,0.12);
+  }
+
+  .btn-primary {
+    @apply bg-brand-600 hover:bg-brand-500 text-white font-medium px-4 py-2 rounded-xl 
+           transition-all duration-150 active:scale-95 flex items-center gap-2;
+  }
+  
+  .btn-ghost {
+    @apply text-white/60 hover:text-white hover:bg-white/10 px-3 py-2 rounded-xl
+           transition-all duration-150 active:scale-95 flex items-center gap-2;
+  }
+
+  .input {
+    @apply bg-white/5 border border-white/10 rounded-xl px-4 py-2.5 text-white
+           placeholder:text-white/30 focus:outline-none focus:border-brand-500/60 
+           focus:bg-white/10 transition-all duration-150 w-full;
+  }
+
+  .sidebar-item {
+    @apply flex items-center gap-3 px-3 py-2 rounded-xl cursor-pointer
+           text-white/60 hover:text-white hover:bg-white/10 transition-all duration-150;
+  }
+  .sidebar-item.active {
+    @apply bg-brand-600/20 text-brand-300 border border-brand-500/20;
+  }
+
+  .message-row {
+    @apply px-4 py-3.5 flex items-start gap-3 cursor-pointer border-b border-white/5
+           hover:bg-white/5 transition-all duration-100;
+  }
+  .message-row.unread {
+    @apply bg-white/5;
+  }
+  .message-row.selected {
+    @apply bg-brand-600/15 border-l-2 border-l-brand-500;
+  }
+
+  .tag {
+    @apply text-xs px-2 py-0.5 rounded-full font-medium;
+  }
+
+  .shimmer {
+    background: linear-gradient(90deg, transparent 0%, rgba(255,255,255,0.05) 50%, transparent 100%);
+    background-size: 200% 100%;
+    animation: shimmer 1.5s infinite;
+  }
+}
+
+/* Tiptap editor styles */
+.ProseMirror {
+  outline: none;
+  min-height: 200px;
+}
+.ProseMirror p { margin-bottom: 0.5rem; }
+.ProseMirror a { color: #8197fe; text-decoration: underline; }
+.ProseMirror ul, .ProseMirror ol { padding-left: 1.5rem; margin-bottom: 0.5rem; }
+.ProseMirror ul li { list-style: disc; }
+.ProseMirror ol li { list-style: decimal; }
+.ProseMirror blockquote {
+  border-left: 3px solid rgba(255,255,255,0.2);
+  padding-left: 1rem;
+  color: rgba(255,255,255,0.5);
+  margin: 0.5rem 0;
+}
+.ProseMirror code {
+  background: rgba(255,255,255,0.1);
+  padding: 0.1rem 0.3rem;
+  border-radius: 4px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.875em;
+}
+.ProseMirror h1 { font-size: 1.5rem; font-weight: 700; margin-bottom: 0.5rem; }
+.ProseMirror h2 { font-size: 1.25rem; font-weight: 600; margin-bottom: 0.5rem; }
+.ProseMirror h3 { font-size: 1.1rem; font-weight: 600; margin-bottom: 0.5rem; }
+.ProseMirror p.is-editor-empty:first-child::before {
+  color: rgba(255,255,255,0.25);
+  content: attr(data-placeholder);
+  float: left;
+  height: 0;
+  pointer-events: none;
+}

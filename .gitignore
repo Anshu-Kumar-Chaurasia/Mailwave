@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.env
+*.db
+data/
+logs/
+certs/
+*.key
+*.crt
+.DS_Store
+*.log
